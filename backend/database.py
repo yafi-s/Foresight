@@ -1,31 +1,29 @@
-# ----------------------------------
-# Database Configuration
-# ----------------------------------
-# This module handles database connection and session management.
-# It provides:
-# - Database engine configuration
-# - Session management
-# - Database initialization
-
-from sqlmodel import SQLModel, create_engine, Session
+"""SQLite engine and sessions. The file lives in the git-ignored backend/var/ folder."""
 import os
+from pathlib import Path
 
-# Create database directory if it doesn't exist
-os.makedirs("data", exist_ok=True)
+from sqlalchemy import event
+from sqlmodel import Session, SQLModel, create_engine
 
-# Create SQLite database engine
-DATABASE_URL = "sqlite:///data/stock_prediction.db"
-engine = create_engine(DATABASE_URL, echo=True)
+DEFAULT_PATH = Path(__file__).resolve().parent / "var" / "foresight.db"
 
-def create_db_and_tables():
-    # Drop all tables and recreate them
-    SQLModel.metadata.drop_all(engine)
+
+def open_engine(path=None):
+    path = Path(path or os.environ.get("FORESIGHT_DB", DEFAULT_PATH))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    engine = create_engine(f"sqlite:///{path}", connect_args={"check_same_thread": False})
+
+    @event.listens_for(engine, "connect")
+    def configure(connection, _):
+        # WAL lets reads continue during a write. A second writer waits instead of failing.
+        connection.execute("PRAGMA journal_mode=WAL")
+        connection.execute("PRAGMA busy_timeout=5000")
+
+    import models  # noqa: F401  registers the tables
+
     SQLModel.metadata.create_all(engine)
+    return engine
 
-def get_session():
-    """
-    Create and return a new database session.
-    Returns:
-        SQLModel Session object for database operations
-    """
-    return Session(engine) 
+
+def session(engine):
+    return Session(engine)

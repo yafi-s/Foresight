@@ -118,6 +118,16 @@ def pooled_metrics(daily, protocol=PROTOCOL):
     return out
 
 
+def relative_skill(daily, model, reference, h, protocol=PROTOCOL):
+    """Skill of one model against another, from the same daily sums."""
+    column = 3 + scoring.METRICS.index("scaled_error")
+    chosen = sorted(row for row in daily if int(row[2]) == h)
+    errors = {name: np.array([float(row[column]) for row in chosen if row[1] == name]) for name in (model, reference)}
+    index = scoring.block_indices(len(errors[model]), protocol.bootstrap_block, protocol.bootstrap_resamples,
+                                  protocol.bootstrap_seed)
+    return scoring.ratio_interval(errors[reference] - errors[model], errors[reference], index)
+
+
 def write_csv(path, header, rows):
     with path.open("w", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
@@ -136,7 +146,8 @@ def percent(x, digits=2):
 
 def report(folder, protocol=PROTOCOL):
     """Markdown tables, recomputed from the committed daily sums."""
-    metrics = pooled_metrics(read_daily(folder), protocol)
+    daily = read_daily(folder)
+    metrics = pooled_metrics(daily, protocol)
     lines = []
     for h in range(1, protocol.horizons + 1):
         first = metrics["naive"][str(h)]
@@ -157,6 +168,14 @@ def report(folder, protocol=PROTOCOL):
                 gap = f"{100 * g['value']:+.1f} pp ({100 * g['low']:+.1f} to {100 * g['high']:+.1f})"
             lines.append(f"| {name} | {m['mase']:.4f} | {skill} | {direction} | {gap} | "
                          f"{100 * m['coverage']['value']:.1f}% | {m['price_mape']:.3f}% |")
+    # Added after the first market run, to separate skill from the upward drift of these stocks.
+    lines += ["\nPost hoc: LSTM error relative to drift, and the spread between single seeds\n",
+              "| Horizon | Skill vs drift (95% CI) | Skill vs naive by seed |", "|---|---|---|"]
+    for h in range(1, protocol.horizons + 1):
+        s = relative_skill(daily, "lstm", "drift", h, protocol)
+        seeds = ", ".join(percent(metrics[f"lstm_seed{seed}"][str(h)]["skill"]["value"])
+                          for seed in protocol.lstm_seeds)
+        lines.append(f"| {h} | {percent(s['value'])} ({percent(s['low'])} to {percent(s['high'])}) | {seeds} |")
     return "\n".join(lines).strip()
 
 

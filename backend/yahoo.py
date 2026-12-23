@@ -23,7 +23,11 @@ def _epoch(day):
 
 
 def parse_chart(payload, now=None):
-    """Return [(YYYY-MM-DD, open, high, low, close, volume)], completed sessions only."""
+    """Return [(YYYY-MM-DD, open, high, low, close, volume)], completed sessions only.
+
+    Yahoo sometimes lists a session without prices for a day or two. It is kept with None
+    values: dropping it would join its neighbours and turn a two-day move into one day's.
+    """
     now = now or datetime.now(timezone.utc)
     try:
         result = payload["chart"]["result"][0]
@@ -40,10 +44,9 @@ def parse_chart(payload, now=None):
         # Until the session closes, today's bar holds the last trade and not a close.
         if day == session_end.astimezone(NEW_YORK).date() and now < session_end + SETTLED_AFTER_CLOSE:
             continue
-        if any(v is None or not v > 0 for v in values):
-            continue
-        rows[day.isoformat()] = (day.isoformat(), *map(float, values))
-    if not rows:
+        complete = all(v is not None and v > 0 for v in values)
+        rows[day.isoformat()] = (day.isoformat(), *(map(float, values) if complete else [None] * 5))
+    if all(row[1] is None for row in rows.values()):
         raise ProviderError("The price provider returned no completed sessions")
     return [rows[day] for day in sorted(rows)]
 
