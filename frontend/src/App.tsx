@@ -1,55 +1,21 @@
-import React from 'react';
-import { Box, CssBaseline, ThemeProvider, createTheme } from '@mui/material';
+import { CssBaseline, ThemeProvider, createTheme } from '@mui/material';
 import StockPrediction from './StockPrediction';
-import StarryBackground from './components/StarryBackground';
+import { colors } from './format';
 
-const darkTheme = createTheme({
+const theme = createTheme({
   palette: {
     mode: 'dark',
-    background: {
-      default: 'transparent',
-      paper: 'rgba(0, 0, 0, 0.7)',
-    },
+    background: { default: '#0c0a1d', paper: colors.surface },
+    primary: { main: colors.model },
+    text: { primary: colors.text, secondary: colors.muted },
   },
 });
 
-const App: React.FC = () => {
+export default function App() {
   return (
-    <ThemeProvider theme={darkTheme}>
+    <ThemeProvider theme={theme}>
       <CssBaseline />
-      <Box
-        sx={{
-          minHeight: '100vh',
-          width: '100vw',
-          overflow: 'hidden',
-          position: 'relative',
-          background: 'linear-gradient(180deg, #0f0c29 0%, #302b63 50%, #24243e 100%)',
-          '& #tsparticles': {
-            position: 'absolute',
-            width: '100%',
-            height: '100%',
-            zIndex: 0
-          }
-        }}
-      >
-        <StarryBackground />
-        <Box
-          sx={{
-            position: 'relative',
-            zIndex: 1,
-            padding: 3,
-            minHeight: '100vh',
-            '& canvas': {
-              display: 'block',
-              verticalAlign: 'bottom',
-            }
-          }}
-        >
-          <StockPrediction />
-        </Box>
-      </Box>
+      <StockPrediction />
     </ThemeProvider>
   );
-};
-
-export default App;
+}
