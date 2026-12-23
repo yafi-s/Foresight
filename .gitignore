@@ -45,3 +45,7 @@ Thumbs.db
 *.dll
 *.so
 *.dylib 
+
+# Tool caches
+.ruff_cache/
+.pytest_cache/

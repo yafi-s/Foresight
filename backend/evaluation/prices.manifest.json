@@ -1,0 +1,98 @@
+{
+  "AAPL": {
+    "rows": 4001,
+    "first": "2011-01-03",
+    "last": "2026-11-30",
+    "sha256": "60d721bd812eae102d290012778643e1e0124a425731c01dfffffd79c87ea354"
+  },
+  "GOOGL": {
+    "rows": 4001,
+    "first": "2011-01-03",
+    "last": "2026-11-30",
+    "sha256": "424366d69747704d52d52a8b240351030407cc3fa6cfbd1884c2d20d852d2f9f"
+  },
+  "MSFT": {
+    "rows": 4001,
+    "first": "2011-01-03",
+    "last": "2026-11-30",
+    "sha256": "542c586b7fb068ccf66e66e8e87dc53da02b1bd6e3980a365c35894de97ba8be"
+  },
+  "NFLX": {
+    "rows": 4001,
+    "first": "2011-01-03",
+    "last": "2026-11-30",
+    "sha256": "69201af44ac8705c98303817dee94b01e0efec3cb4ddedbd0f5c071dae3e02ae"
+  },
+  "NVDA": {
+    "rows": 4001,
+    "first": "2011-01-03",
+    "last": "2026-11-30",
+    "sha256": "3e2996e18bf7d771d0b561205ff2130aaae1f0cc6fdfed2ceabe4b4967d2d2ac"
+  },
+  "TM": {
+    "rows": 4001,
+    "first": "2011-01-03",
+    "last": "2026-11-30",
+    "sha256": "6614c3cce289401bde2ba9d331ae481e303b50d3a76be58cf427e3d8c860119b"
+  },
+  "TSLA": {
+    "rows": 4001,
+    "first": "2011-01-03",
+    "last": "2026-11-30",
+    "sha256": "2db6c25921c65f710bca21e148083657a621152c133e322dba6d788c1feb836a"
+  },
+  "UL": {
+    "rows": 4001,
+    "first": "2011-01-03",
+    "last": "2026-11-30",
+    "sha256": "c24f657129b79f9e0bcd546ac81f846b6df2704ff11a1ab3f84a72a7515c3d9f"
+  },
+  "CAT": {
+    "rows": 4001,
+    "first": "2011-01-03",
+    "last": "2026-11-30",
+    "sha256": "c7262fd7e68ff8e5bf64ed76c2e2022655decf07ea8b2ec18a50ba13fa078480"
+  },
+  "JNJ": {
+    "rows": 4001,
+    "first": "2011-01-03",
+    "last": "2026-11-30",
+    "sha256": "43a6fd47706f18d796f652322658ac80cd6eff952d2f59cfb2951a85bf600810"
+  },
+  "JPM": {
+    "rows": 4001,
+    "first": "2011-01-03",
+    "last": "2026-11-30",
+    "sha256": "fc4cd1bfd2d3a508af50272c15e5fb4b2f9b870cc8b59f6db9f07ae1af5fff3b"
+  },
+  "KO": {
+    "rows": 4001,
+    "first": "2011-01-03",
+    "last": "2026-11-30",
+    "sha256": "a64cd437a2aba22e98b1444ac60c562a00179287d99d53eb41a9066d6fdb45d4"
+  },
+  "NEE": {
+    "rows": 4001,
+    "first": "2011-01-03",
+    "last": "2026-11-30",
+    "sha256": "c5ab39e7517d762507c4a10d00091fc81a62d21b9bf947ca6beec058dd244b82"
+  },
+  "SPY": {
+    "rows": 4001,
+    "first": "2011-01-03",
+    "last": "2026-11-30",
+    "sha256": "33b57b66d79cf3ff63e3d9aaa71e9065d029d3d91096ad42fb55d2b34fd31558"
+  },
+  "WMT": {
+    "rows": 4001,
+    "first": "2011-01-03",
+    "last": "2026-11-30",
+    "sha256": "bb9189112b0a5fefbbb321ad3176842ab0e02618fdd0412be954265c0bdd1926"
+  },
+  "XOM": {
+    "rows": 4001,
+    "first": "2011-01-03",
+    "last": "2026-11-30",
+    "sha256": "f40094e039eec84bf58891363b9734a9ad4fddf51ad78179879d3805c1c57d74"
+  }
+}
