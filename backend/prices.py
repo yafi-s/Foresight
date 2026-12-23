@@ -35,7 +35,7 @@ def write(symbol, rows, folder=PRICES):
     lines = [",".join([day, *(f"{v:.4f}" for v in bar), f"{volume:.0f}"]) 
              for day, *bar, volume in rows if volume is not None]
     temporary = folder / f"{symbol}.tmp"
-    temporary.write_text("\n".join(lines) + "\n")
+    temporary.write_text("\n".join(lines) + "\n", newline="\n")
     temporary.replace(folder / f"{symbol}.csv")
 
 

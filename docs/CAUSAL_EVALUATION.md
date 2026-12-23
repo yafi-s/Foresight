@@ -1,4 +1,10 @@
-# Causal evaluation repair
+# Causal evaluation repair (causal-v2, superseded)
+
+> Historical record of the October 2026 repair. It fixed the leaks described here but retrained nothing.
+> The current protocol is [causal-v3](PROTOCOL.md). It keeps these guarantees, adds an embargo, untouched
+> test years and baselines, and removes the raw close and MA5 inputs, because split adjustment makes price
+> levels depend on the future. The files and commands named below no longer exist, and the old
+> checkpoints and metrics are in `legacy/`.
 
 The original trainer fit feature and target scalers on the entire dataset before
 its chronological split. It also appended a `Close` value from 29 rows ahead to

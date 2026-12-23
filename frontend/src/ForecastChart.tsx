@@ -36,7 +36,7 @@ export default function ForecastChart({ data }: { data: Forecast }) {
           itemStyle={{ color: colors.text }}
           formatter={(value: number | number[]) =>
             Array.isArray(value) ? `${money(value[0])} to ${money(value[1])}` : money(value)} />
-        <Legend formatter={(name: string) => <span style={{ color: colors.text, fontSize: 13 }}>{name}</span>} />
+        <Legend formatter={(name: string) => <span style={{ color: colors.text, fontSize: 12 }}>{name}</span>} />
         <Area dataKey="range" name={`${level}% interval`} fill={colors.model} fillOpacity={0.2} stroke="none"
           legendType="rect" isAnimationActive={false} />
         <Line dataKey="close" name="Close" stroke={colors.text} strokeWidth={2} dot={false} legendType="plainline"
